@@ -14,11 +14,30 @@ int **matrice(int n, int m){
 }
 
 int main(){
-    int x = 2;
-    int y = 3;
-    int a = **matrice(x,y);
+    
+    int x, y;
 
-    printf("%d",a);
+    printf("Inserisci il numero di righe: ");
+    scanf("%d", &x);
+    printf("Inserisci il numero di colonne: ");
+    scanf("%d", &y);
 
+    int **mat = matrice(x,y);
+
+    printf("Inserisci i valori della matrice:\n");
+    for(int i=0; i<x;i++){
+        for(int j=0;j<y;j++){
+            printf("Elemento [%d][%d]: ", i, j);
+            scanf("%d", &mat[i][j]);
+        }
+    }
+
+    printf("\nLa matrice inserita e':\n");
+    for(int i=0;i<x;i++){
+        for(int j=0;j<y;j++){
+            printf("[%d] ", mat[i][j]);
+        }
+        printf("\n");
+    }
     return 0;
 }
